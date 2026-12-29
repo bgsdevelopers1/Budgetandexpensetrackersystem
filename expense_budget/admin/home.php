@@ -16,7 +16,7 @@
                 <span class="info-box-text">Current Overall Budget</span>
                 <span class="info-box-number text-right">
                   <?php 
-                    $cur_bul = $conn->query("SELECT sum(balance) as total FROM `categories` where status = 1 ")->fetch_assoc()['total'];
+                    $cur_bul = floatval($conn->query("SELECT sum(balance) as total FROM `categories` where status = 1 ")->fetch_assoc()['total'] ?? 0);
                     echo number_format($cur_bul);
                   ?>
                   <?php ?>
@@ -35,7 +35,7 @@
                 <span class="info-box-text">Today's Budget Entries</span>
                 <span class="info-box-number text-right">
                   <?php 
-                    $today_budget = $conn->query("SELECT sum(amount) as total FROM `running_balance` where category_id in (SELECT id FROM categories where status =1) and date(date_created) = '".(date("Y-m-d"))."' and balance_type = 1 ")->fetch_assoc()['total'];
+                    $today_budget = floatval($conn->query("SELECT sum(amount) as total FROM `running_balance` where category_id in (SELECT id FROM categories where status =1) and date(date_created) = '".(date("Y-m-d"))."' and balance_type = 1 ")->fetch_assoc()['total'] ?? 0);
                     echo number_format($today_budget);
                   ?>
                 </span>
@@ -57,7 +57,7 @@
                 <span class="info-box-text">Today's Budget Expenses</span>
                 <span class="info-box-number text-right">
                 <?php 
-                    $today_expense = $conn->query("SELECT sum(amount) as total FROM `running_balance` where category_id in (SELECT id FROM categories where status =1) and date(date_created) = '".(date("Y-m-d"))."' and balance_type = 2 ")->fetch_assoc()['total'];
+                    $today_expense = floatval($conn->query("SELECT sum(amount) as total FROM `running_balance` where category_id in (SELECT id FROM categories where status =1) and date(date_created) = '".(date("Y-m-d"))."' and balance_type = 2 ")->fetch_assoc()['total'] ?? 0);
                     echo number_format($today_expense);
                   ?>
                 </span>
