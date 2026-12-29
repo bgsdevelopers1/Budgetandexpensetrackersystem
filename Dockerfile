@@ -9,9 +9,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-install -j$(nproc) curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Allow .htaccess overrides and set ServerName
+# Allow .htaccess overrides, set ServerName, and fix Location redirects behind Render's TLS proxy
 RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
-    && echo "ServerName localhost" >> /etc/apache2/apache2.conf
+    && echo "ServerName localhost" >> /etc/apache2/apache2.conf \
+    && printf '<IfModule mod_headers.c>\n    Header edit Location "^http://([^:/]+)(:[0-9]+)?/(.*)$" "https://$1/$3"\n</IfModule>\n' > /etc/apache2/conf-available/render-proxy.conf \
+    && a2enconf render-proxy
 
 WORKDIR /var/www/html
 
