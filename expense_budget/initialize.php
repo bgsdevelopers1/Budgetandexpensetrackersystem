@@ -42,7 +42,10 @@ if (!defined('base_url')) {
         } elseif (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
             $proto = 'https';
         }
-        $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+        $host = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? 'localhost';
+        if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) || getenv('RENDER')) {
+            $host = preg_replace('/:\d+$/', '', $host);
+        }
         define('base_url', trim($proto) . '://' . $host . '/');
     }
 }

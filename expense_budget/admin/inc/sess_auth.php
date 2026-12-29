@@ -8,8 +8,11 @@ elseif(isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
     $link = "https"; 
 else
     $link = "http"; 
+$host = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? 'localhost';
+if(!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) || getenv('RENDER'))
+    $host = preg_replace('/:\d+$/', '', $host);
 $link .= "://"; 
-$link .= $_SERVER['HTTP_HOST']; 
+$link .= $host; 
 $link .= $_SERVER['REQUEST_URI'];
 if(!isset($_SESSION['userdata']) && !strpos($link, 'login.php')){
 	redirect('admin/login.php');
