@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: budget-expense-tracker
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /admin/login.php
+    envVars:
+      - key: CF_ACCOUNT_ID
+        value: "87a5e5b3e1dc0447e941d4a538572219"
+      - key: CF_D1_DATABASE_ID
+        value: "28485ee7-1366-422c-92f0-49927ec4c944"
+      - key: CF_D1_DATABASE_NAME
+        value: "bets"
+      - key: CF_API_TOKEN
+        sync: false
